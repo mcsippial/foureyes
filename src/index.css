@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-ink text-slate-100 antialiased;
+    background-image:
+      radial-gradient(
+        circle at 50% -10%,
+        rgba(91, 141, 239, 0.18),
+        transparent 55%
+      ),
+      radial-gradient(
+        circle at 100% 0%,
+        rgba(155, 140, 255, 0.12),
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 0% 100%,
+        rgba(79, 209, 197, 0.1),
+        transparent 45%
+      );
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    -webkit-touch-callout: none;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-ink-card/80 backdrop-blur-xl border border-white/5;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-blue via-accent-violet to-accent-teal bg-clip-text text-transparent;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
