@@ -9,4 +9,10 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  server: {
+    proxy: {
+      // Forward API calls to the Express backend (which holds the Claude key).
+      "/api": "http://localhost:8787",
+    },
+  },
 });

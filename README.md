@@ -13,9 +13,10 @@ here is wellness guidance, not medical advice.
 - **Home dashboard** — large Eye Score (0–100) with Great / Good / Strained / Needs
   attention status, contributor breakdown, a transparent score ledger, and an AI insight card.
 - **Daily Eye Check** — a 30-second check-in (symptoms, eyewear, screen time, sleep, note).
-- **Eye Scan** — camera/upload UI with mock visual-trend analysis (redness, puffiness,
-  fatigue, openness, confidence, change-from-baseline). Framed as trend tracking, *not*
-  disease detection.
+- **Eye Scan** — **real** device-camera capture analyzed by Claude's vision model
+  (`claude-opus-4-8`), which returns a structured read of redness, puffiness, fatigue,
+  openness, a plain-English summary, specific observations, and tailored suggestions —
+  then tracks change-from-baseline over time.
 - **Trends** — charts for Eye Score, symptom frequency, sleep vs score, screen vs score,
   contacts vs discomfort, and scan strain (recharts).
 - **Relief** — 10 scenario playbooks (non-diagnostic causes, relief steps, when-to-seek-care)
@@ -38,16 +39,42 @@ hydration, and completed relief sessions. The Home screen shows the full ledger.
 - React Router for navigation and full-screen flows
 - recharts for Trends
 - lucide-react icons
-- Mock data + state persisted to `localStorage` (no backend)
+- **Express backend** (`server/index.js`) holding the Claude API key and proxying the
+  real eye-scan analysis (`@anthropic-ai/sdk`, structured outputs)
+- Mock data + check-in/score state persisted to `localStorage`
 
 ## Getting started
 
 ```bash
 npm install
-npm run dev      # start dev server
-npm run build    # typecheck + production build
+
+# 1. Add your Claude API key (required for the real Eye Scan):
+cp .env.example .env
+#    then edit .env and set ANTHROPIC_API_KEY=sk-ant-...
+#    get a key at https://console.anthropic.com/settings/keys
+
+# 2. Run frontend + backend together:
+npm run dev      # Vite on :5173, API on :8787 (proxied at /api)
+
+npm run build    # typecheck + production build (frontend)
 npm run lint     # typecheck only
 ```
+
+The rest of the app (Home, check-ins, Trends, Relief, Soothing) works without a key —
+only the AI Eye Scan calls the backend. Without `ANTHROPIC_API_KEY` set, the scan returns
+a friendly "add your key" message instead of crashing.
+
+### How the real Eye Scan works
+
+1. The Scan screen opens your device camera (`getUserMedia`) with a framing guide.
+2. On capture, the frame is drawn to a canvas and sent as a base64 JPEG to `POST /api/scan`.
+3. The Express backend calls Claude vision (`claude-opus-4-8`) with a structured-output
+   schema, so the analysis comes back as guaranteed-valid JSON (levels, summary,
+   observations, suggestions, optional red-flags).
+4. The result is rendered and stored, and its strain is compared to your baseline scans
+   to compute the change-from-baseline shown in Trends.
+
+The API key lives only in `.env` on the server and is never exposed to the browser.
 
 ## Safety framing
 

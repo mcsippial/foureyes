@@ -62,6 +62,27 @@ export interface ScanResult {
   irritationTrend: "improving" | "stable" | "worsening";
   confidence: number; // 0-100
   changeFromBaseline: number; // signed delta vs baseline strain
+  // Populated by the Claude vision analysis (absent on seeded mock scans):
+  source?: "ai" | "mock";
+  summary?: string;
+  observations?: string[];
+  suggestions?: string[];
+  redFlags?: string[];
+}
+
+// Shape returned by the /api/scan backend (Claude vision structured output).
+export interface ScanAnalysis {
+  eyesDetected: boolean;
+  redness: Level;
+  puffiness: Level;
+  fatigue: Level;
+  openness: number;
+  irritationTrend: "improving" | "stable" | "worsening";
+  confidence: number;
+  summary: string;
+  observations: string[];
+  suggestions: string[];
+  redFlags: string[];
 }
 
 export type ReliefGoal =
