@@ -17,7 +17,7 @@
 | **Playable animals** | **Parrot** (aerial), **Tiger** (ground apex predator), **Rhino/Dung Beetle** (tiny-scale ground survival). One shared world, asymmetric roles. |
 | **Core loop** | Blend of four pillars: **Survival** (hunger/thirst/stamina/health, real death), **Free-roam** (explore with no pressure), **Missions** (structured objectives), **Social** (interact with your own species). |
 | **Camera** | Switchable first-person ⇄ third-person at any time. |
-| **Art style** | Vibrant **pop-art jungle** — loud, trippy, saturated colors. Animals are **camouflaged / hidden** inside the busy foliage; spotting them is part of the game. (Reference images to follow.) |
+| **Art style** | Vibrant **flat pop-art jungle** — bold, saturated, silkscreen-poster shapes with strong outlines. Animals are painted in **non-naturalistic bold colors** so they **camouflage into the foliage**; spotting them is part of the game. Rendered in 3D via **flat/cel (toon) shading + outline post-processing**, not realistic lighting. (See reference images + palette below.) |
 | **World scope** | **One rich biome** for the prototype: rainforest floor + canopy layer + a river running through it. |
 | **Multiplayer** | Single-player only. All other creatures are AI-driven. Offline-capable. |
 | **Death** | Forgiving. Respawn at your den/nest/roost nearby; lose some progress (e.g. stored food, mission timer) but not everything. |
@@ -62,10 +62,20 @@
 Build a **playable 3D browser game** called **"Jungle Life"** (working title) using **Three.js / WebGL** — it should run in a modern browser with no install. This is a **"day in the life of a jungle animal"** open-world sandbox with GTA-style free roaming, at whatever fidelity the browser can deliver.
 
 ## Art direction (most important — match the attached reference images)
-- **Vibrant pop-art jungle.** Loud, trippy, highly saturated colors — think psychedelic foliage, neon-tinged greens/magentas/oranges, bold shapes. Not photoreal; stylized and eye-popping.
-- Animals are **camouflaged inside the busy jungle** — their coloring blends into the pop-art foliage so that *spotting* creatures (predators and prey) is a real part of play.
-- Dense, layered vegetation: forest floor, mid-level shrubs, and a high **canopy**. A **river** runs through the biome. Atmospheric fog, god-rays through leaves, and dramatic lighting that shifts across the day.
-- If reference images are attached, treat their palette, mood, and composition as the source of truth over these words.
+**Overall look: flat, bold, saturated pop-art jungle — like an animated silkscreen poster.** The attached reference images are the source of truth; match their palette, flat shapes, and composition over any words here.
+
+- **Flat / cel (toon) shading, NOT realistic lighting.** Surfaces read as flat blocks of saturated color with crisp edges. Use an **outline / rim shader** (dark or black contour lines around foliage, animals, and objects) to get the silkscreen-poster feel seen in the references. Think Matisse cut-outs and Keith-Haring boldness rendered in 3D — think *Tearaway* / *Genshin*-style toon rendering, not photoreal.
+- **Non-naturalistic animal colors → camouflage.** Animals are painted in bold, unexpected hues (a **magenta primate**, a **terracotta-red jaguar**, an **electric-purple beetle**) that echo the surrounding foliage palette, so predators and prey partially **blend into the busy jungle**. *Spotting* creatures in the layered color is a real part of play.
+- **Layered, graphic vegetation.** Overlapping flat silhouettes of monstera leaves, fan palms, banana leaves, vines, and berries at multiple depths — forest floor, understory, and a high **canopy** — with a **river** running through. Big bold botanical shapes, not fine detail.
+- **Loud where it counts:** spiky graphic suns, hot-pink flowers, orange trunks, cobalt and yellow accents. Trippy and psychedelic, but always *composed* — flat color blocks, clean shapes.
+- Day–night shifts should re-tint the whole palette (saturated daytime → deep neon/indigo night) rather than adding realistic shadows.
+
+### Palette (starting point — tune to the reference images)
+- **Jungle base greens:** deep emerald `#0F5A32`, forest green `#1B7A3D`, lime/leaf `#7FC241`, olive/sage `#9DAE5C`
+- **Trunks & structure:** electric orange `#F26522`, deep aubergine/near-black outline `#2A0E3A`
+- **Animal & flower accents (the "camouflage pops"):** hot magenta `#E0218A`, electric purple `#7B2FBE`, tomato red `#E23B2E`, cobalt blue `#1E63C4`, golden yellow `#F5C518`, cream `#F4E9C1`
+- **Sky / warm:** sky blue `#7EC8E3`, sun orange-red `#FF5A2C`
+- Keep the count small per scene and let bold flat blocks do the work.
 
 ## World
 - **One rich biome**: a tropical rainforest with three vertical layers (floor, understory, canopy) and a river. Make it feel alive and roamable — a contained but detailed open area, not a corridor.
