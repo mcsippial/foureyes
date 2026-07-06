@@ -64,7 +64,7 @@ Build a **playable 3D browser game** called **"Jungle Life"** (working title) us
 ## Art direction (most important — match the attached reference images)
 **Overall look: flat, bold, saturated pop-art jungle — like an animated silkscreen poster.** The attached reference images are the source of truth; match their palette, flat shapes, and composition over any words here.
 
-- **Flat / cel (toon) shading, NOT realistic lighting.** Surfaces read as flat blocks of saturated color with crisp edges. Use an **outline / rim shader** (dark or black contour lines around foliage, animals, and objects) to get the silkscreen-poster feel seen in the references. Think Matisse cut-outs and Keith-Haring boldness rendered in 3D — think *Tearaway* / *Genshin*-style toon rendering, not photoreal.
+- **Flat / cel (toon) shading, NOT realistic lighting.** Surfaces read as flat blocks of saturated color with crisp edges. Use an **outline / rim shader with THIN dark contour lines** (a hybrid look — subtle dark outlines, *not* heavy black cartoon borders) around foliage, animals, and objects to get the silkscreen-poster feel while keeping depth readable in a busy scene. Think Matisse cut-outs with a light graphic edge — *Tearaway* / *Genshin*-style toon rendering, not photoreal, and not a thick-black-outline cartoon.
 - **Non-naturalistic animal colors → camouflage.** Animals are painted in bold, unexpected hues (a **magenta primate**, a **terracotta-red jaguar**, an **electric-purple beetle**) that echo the surrounding foliage palette, so predators and prey partially **blend into the busy jungle**. *Spotting* creatures in the layered color is a real part of play.
 - **Layered, graphic vegetation.** Overlapping flat silhouettes of monstera leaves, fan palms, banana leaves, vines, and berries at multiple depths — forest floor, understory, and a high **canopy** — with a **river** running through. Big bold botanical shapes, not fine detail.
 - **Loud where it counts:** spiky graphic suns, hot-pink flowers, orange trunks, cobalt and yellow accents. Trippy and psychedelic, but always *composed* — flat color blocks, clean shapes.
@@ -123,3 +123,26 @@ Deliver a single runnable browser build I can open and play, plus a short note o
   4. Missions, then social AI.
 - If the browser build struggles, tell Fable to **reduce creature count and foliage density before sacrificing the art style** — the look is the point.
 - Stretch goals to keep on a backlog (out of scope for the first prototype): more biomes, multiplayer, gamepad support, humans/poachers as a threat, permadeath mode.
+
+---
+
+# STARTER PROMPT — PASS 1 (use this FIRST)
+
+*Don't lead with the full prompt above — it asks a single generation to do too much. Give Fable this scoped Pass 1 first (with the reference images attached). Once it runs and looks right, expand toward the full spec.*
+
+---
+
+Build a **playable 3D scene that runs in a modern browser** using **Three.js / WebGL**, no install. This is Pass 1 of a jungle animal game — keep it **small, runnable, and good-looking** rather than feature-complete.
+
+**Art style — match the attached reference images (this is the priority):**
+- **Flat, bold, saturated pop-art jungle**, like an animated silkscreen poster. Use **cel / toon shading with THIN dark outline contours** (subtle graphic edges, *not* thick black cartoon borders, and *not* realistic lighting).
+- Palette: deep emerald & lime jungle greens, electric-orange trunks, with hot-magenta, purple, tomato-red, cobalt, and golden-yellow accents. Hex targets: base greens `#0F5A32` `#1B7A3D` `#7FC241`; accents `#E0218A` `#7B2FBE` `#E23B2E` `#1E63C4` `#F5C518`; trunk orange `#F26522`; outline `#2A0E3A`.
+- Layered flat botanical silhouettes — monstera leaves, fan palms, vines — at several depths for a lush jungle-poster feel.
+
+**World:** one contained tropical-jungle area (forest floor + some tall trunks/canopy + a small river or water). Roamable, bounded, not a corridor. Fixed daytime for now.
+
+**Playable animal:** just **one — a tiger** (or parrot if easier), painted in a **bold non-naturalistic color** so it partly blends into the palette. Third-person camera floating behind it, and a key (e.g. **V**) that **toggles to first-person**. Controls: WASD move, mouse look, Shift sprint, Space jump. Show a one-line control hint on start.
+
+**Minimal systems:** the animal roams the world with smooth movement and collision against trees/ground. Add **two subtle fade-in meters** (health + hunger) in a corner that appear only when changing. Scatter a few AI ambient creatures that wander and flee when you approach. No missions, no death, no day/night yet.
+
+**Deliver:** a single runnable browser build I can open and play immediately, plus one line on controls and what's stubbed. Prioritize getting the **flat pop-art toon look and smooth roaming** right above everything else.
